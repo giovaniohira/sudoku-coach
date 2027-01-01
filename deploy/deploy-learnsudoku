@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Forced command of the deploy key: takes the site as a tar.gz on stdin and makes it live.
+# Installed on the VPS as /usr/local/bin/deploy-learnsudoku. It never touches nginx.
+set -euo pipefail
+WEB=/var/www/learnsudoku.giovaniohira.com
+RELEASE="$WEB/releases/$(date +%s)"
+install -d -o www-data -g www-data "$RELEASE"
+trap 'rm -rf "$RELEASE"' ERR
+runuser -u www-data -- tar -xz -C "$RELEASE"
+for f in index.html style.css engine.js puzzles.js app.js; do test -s "$RELEASE/$f"; done
+ln -sfn "$RELEASE" "$WEB/current.new" && mv -T "$WEB/current.new" "$WEB/current"
+ls -1d "$WEB"/releases/* | sort -r | tail -n +6 | xargs -r rm -rf
+echo "live: $RELEASE"

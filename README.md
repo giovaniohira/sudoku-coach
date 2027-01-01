@@ -34,3 +34,7 @@ python -m http.server 8765
 | `tools/generate.js` | Writes `puzzles.js` |
 | `tools/test.js` | Follows every hint to the end of every puzzle and checks that no step removes a right answer |
 | `tools/video/` | Renders the release video from the real app, one frame at a time |
+
+## Deploy
+
+Every push to `main` runs the tests and then ships the site to a VPS. The deploy key can only run [`deploy/deploy-learnsudoku`](deploy/deploy-learnsudoku), which unpacks the files into a new release and keeps the last five.

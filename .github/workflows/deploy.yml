@@ -1,0 +1,41 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HOST: learnsudoku.giovaniohira.com
+    steps:
+      - uses: actions/checkout@v5
+
+      - run: node tools/test.js
+
+      - name: Deploy to the VPS
+        env:
+          SSH_KEY: ${{ secrets.VPS_DEPLOY_KEY }}
+          HOST_KEY: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK7EI/+xWOIIilwdEZ4gGrsIM9J6elf1Kryl/3mFEiNU
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key)
+          echo "$HOST $HOST_KEY" >> ~/.ssh/known_hosts
+          tar -cz index.html style.css engine.js puzzles.js app.js favicon.svg favicon.ico apple-touch-icon.png og.png \
+            | ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o HostKeyAlgorithms=ssh-ed25519 "root@$HOST"
+
+      - name: Check the live site
+        run: |
+          for f in index.html style.css engine.js puzzles.js app.js; do
+            curl -fsS --retry 3 "https://$HOST/$f" | cmp - "$f"
+          done
