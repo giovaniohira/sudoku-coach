@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sudoku coach</title>
+<meta name="claude:search" content="A minimal sudoku game that teaches you to solve. Play puzzles at six difficulties, from easy to extreme. Ask for a square hint that lights up the 3x3 box holding the next number, or a precise hint that shows the exact square and explains the strategy step by step. Includes worked strategy guides such as naked pair, X-wing and chains. Charcoal page with one yellow accent and monospace type, in the style of Monkeytype.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Play sudoku at six levels and learn to solve it. Ask for a hint and see the square, the strategy and the reasoning.">
+<meta name="theme-color" content="#323437">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Sudoku coach">
+<meta property="og:description" content="Sudoku that shows you how to solve it, one strategy at a time.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://learnsudoku.giovaniohira.com/">
+<meta property="og:image" content="https://learnsudoku.giovaniohira.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400;500&family=Roboto+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1><img src="favicon.svg" width="34" height="34" alt="">sudoku coach</h1>
+  <nav aria-label="Sections">
+    <button id="nav-play" type="button">play</button>
+    <button id="nav-learn" type="button">strategies</button>
+  </nav>
+</header>
+<div id="config">
+  <div id="levels" role="group" aria-labelledby="levels-label"><span id="levels-label">Difficulty:</span></div>
+  <div id="options" role="group" aria-label="Options">
+    <button id="notes" type="button" aria-pressed="false">notes</button>
+    <button id="fill" type="button">fill notes</button>
+    <button id="check" type="button" aria-pressed="true">mark mistakes</button>
+  </div>
+</div>
+<main id="app">
+  <aside id="keys" aria-label="Keyboard shortcuts">
+    <h2>type with one hand</h2>
+    <div id="caps"></div>
+    <p>These nine keys fill in 1 to 9. They sit in the same places as the small notes inside a square.</p>
+    <p><kbd>ctrl</kbd>+ key adds or removes a note. <kbd>shift</kbd>+ key does the same.</p>
+    <p>For a note of 2, use <kbd>shift</kbd><kbd>w</kbd>because ctrl W closes the browser tab.</p>
+    <p><kbd>u</kbd>undo <kbd>y</kbd>redo <kbd>n</kbd>notes on or off</p>
+  </aside>
+  <section id="stage" aria-label="Board">
+    <p id="info"></p>
+    <div id="frame">
+      <div id="cols" aria-hidden="true"></div>
+      <div id="rows" aria-hidden="true"></div>
+      <div id="board">
+        <div id="grid" role="grid" aria-label="Sudoku board"></div>
+        <div id="spot" aria-hidden="true"></div>
+        <svg id="links" viewBox="0 0 900 900" aria-hidden="true"></svg>
+      </div>
+    </div>
+    <div id="controls">
+      <div id="pad" role="group" aria-label="Numbers"></div>
+      <div id="ask">
+        <button id="hint-square" type="button" title="Lights up the 3×3 box with the next number"><kbd>h</kbd>square hint</button>
+        <button id="hint-precise" type="button" title="Shows the exact square and teaches the strategy"><kbd>j</kbd>precise hint</button>
+      </div>
+      <div id="tools">
+        <button id="undo" type="button" aria-label="Undo" title="Undo (U)"><svg viewBox="0 0 24 24"><path d="M8 5 3.5 9.5 8 14M4 9.5h10a5.5 5.5 0 0 1 0 11h-3"/></svg></button>
+        <button id="redo" type="button" aria-label="Redo" title="Redo (Y)"><svg viewBox="0 0 24 24"><path d="m16 5 4.5 4.5L16 14M20 9.5H10a5.5 5.5 0 0 0 0 11h3"/></svg></button>
+        <button id="erase" type="button" aria-label="Erase" title="Erase (Backspace)"><svg viewBox="0 0 24 24"><path d="M9 5h11.5v14H9l-6-7zM12 9.5l5 5M17 9.5l-5 5"/></svg></button>
+        <button id="new" type="button" aria-label="New puzzle" title="New puzzle"><svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L20 9.5M20 4v5.5h-5.5"/></svg><span></span></button>
+      </div>
+    </div>
+  </section>
+  <aside id="coach" aria-label="Coach" aria-live="polite" hidden></aside>
+</main>
+<script src="engine.js"></script>
+<script src="puzzles.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
